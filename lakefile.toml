@@ -1,0 +1,6 @@
+name = "PiPlusE"
+version = "0.1.0"
+defaultTargets = ["PiPlusE"]
+
+[[lean_lib]]
+name = "PiPlusE"

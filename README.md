@@ -26,4 +26,21 @@ python verification/check.py
 
 ## 形式化范围
 
-Lean 是可逐步核查数学推导的证明助手。仓库固定 Lean 4.16.0，使用其自带库。已形式化的结论列在 [核验说明](formal/README.md)。积分估计、有限区段定理和原问题的状态以各自的数学说明为准。
+Lean 是可逐步核查数学推导的证明助手。仓库固定 Lean 4.16.0，使用其自带库（零第三方数学库依赖）。已形式化的结论列在 [核验说明](formal/README.md) 以及扩展核心定理库 [`PiPlusE`](PiPlusE/README.md)。积分估计、有限区段定理和原问题的状态以各自的数学说明为准。
+
+### `PiPlusE` 核心定理库（5 模块 / 51 定理，纯 Lean 4.16.0 零 Mathlib）
+
+在仓库根目录运行以下命令，即可从零构建并完成全部 51 条定理的公理审计（所有定理均为纯构造性证明，仅依赖 `[propext, Quot.sound]`，零 `sorry`、零 `admit`、零 `native_decide`、零自定义公理）：
+
+```sh
+lake build
+lake env lean PiPlusE/VerifyAxioms.lean
+```
+
+- [`PiPlusE/BesselMonodromy.lean`](PiPlusE/BesselMonodromy.lean)：Bessel 渐近分数行列式恒等式、奇偶性与互素性（定理 A、定理 16）、闭式二项式求和，以及对所有合数与素数模 $M \ge 1$ 成立的通用单值周期与回文定理（定理 7）。
+- [`PiPlusE/FrobeniusSemigroup.lean`](PiPlusE/FrobeniusSemigroup.lean)：整数 Cramer 唯一解、奇偶抵消、嵌套 Frobenius 硬币半群刻画（定理 4 核心），以及统一覆盖 $q_k = 1$ 与 $q_k \ge 2$ 的修正版 Record 154 定理 1。
+- [`PiPlusE/HermiteDivisibility.lean`](PiPlusE/HermiteDivisibility.lean)：奇双阶乘与二项式-阶乘恒等式、形式 Hermite 积分算子整除性，以及四节点 Hermite 矩阵全部 16 个元素对所有 $n \ge 1$ 均被 $2^{n-1}$ 整除的完整机器证明（定理 3A.1 第二部分），附 $n = 1, 2, 3$ 行列式 $\det M_n = 144^n$ 核验。
+- [`PiPlusE/ZZDesingularization.lean`](PiPlusE/ZZDesingularization.lean)：Zeilberger–Zudilin 三阶递推表观奇点 $F(n+1)$ 的内核级（`rfl`）多项式消奇证明（定理 1），包括三项交叉相容整除以及 Pair 0（5 次首项显式因式分解）与 Pair 3（5 次尾项显式因式分解）四阶递推。
+- [`PiPlusE/ConfluentMatrixInverse.lean`](PiPlusE/ConfluentMatrixInverse.lean)：交错二项反演与交错 Chu–Vandermonde 恒等式、对所有 $K, d \ge 0$（含 $K = 0$ 与 $K < d$）成立的合流阶乘矩阵精确整数与有理逆 $W(K, d) W(K, d)^{-1} = I$（定理 2.2），以及多项式不变量消元误差恒等式与精确次数非零定理（定理 3B.1）。
+
+详细定理清单见 [`PiPlusE/README.md`](PiPlusE/README.md)。

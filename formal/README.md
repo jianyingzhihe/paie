@@ -11,3 +11,5 @@ lean formal/Grid.lean
 - [共同分母下分数相等](Grid.lean) 的定理是 `Paie.equal_of_common_spacing`。若两个整数均为正整数 \(s\) 的倍数，且其差严格介于 \(-s\) 与 \(s\) 之间，则它们相等。主报告在比较相邻行的有理数时用到了这个步骤。
 
 百万位有理端点由仓库的 Python 核验程序产生。积分的数学界、晚段中大素数的计数和整个区段的定理见研究报告。
+
+此外，仓库根目录的 Lake 工程 [`PiPlusE`](../PiPlusE/README.md) 提供了 5 个纯 Lean 4.16.0（无 Mathlib）自包含模块的 51 条核心定理机器证明（含四节点埃尔米特矩阵 $2^{n-1}$ 整除定理、Bessel 通用单值周期与回文定理、Frobenius 半群与修正版 Record 154 定理 1、ZZ 表观奇点消奇以及合流阶乘矩阵精确逆），可通过 `lake build && lake env lean PiPlusE/VerifyAxioms.lean` 一键核验。
