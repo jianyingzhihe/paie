@@ -12,4 +12,4 @@ lean formal/Grid.lean
 
 百万位有理端点由仓库的 Python 核验程序产生。积分的数学界、晚段中大素数的计数和整个区段的定理见研究报告。
 
-此外，仓库根目录的 Lake 工程 [`PiPlusE`](../PiPlusE/README.md) 提供了 5 个纯 Lean 4.16.0（无 Mathlib）自包含模块的 51 条核心定理机器证明（含四节点埃尔米特矩阵 $2^{n-1}$ 整除定理、Bessel 通用单值周期与回文定理、Frobenius 半群与修正版 Record 154 定理 1、ZZ 表观奇点消奇以及合流阶乘矩阵精确逆），可通过 `lake build && lake env lean PiPlusE/VerifyAxioms.lean` 一键核验。
+此外，仓库根目录的 Lake 工程 [`PiPlusE`](../PiPlusE/README.md) 提供了 8 个纯 Lean 4.16.0（无 Mathlib）自包含模块的 82 条核心定理机器证明（含通用 $(d+1)\times(d+1)$ Hermite 矩阵 $p$-进整除定理、四节点 $2^{n-1}$ 整除定理、Bessel 通用单值周期/回文公式/修正版定理 16、Frobenius 半群与修正版 Record 154 定理 1、ZZ 表观奇点消奇、合流阶乘矩阵精确逆以及 Apéry $\zeta(2)$ Casoratian 核心），可通过 `lake build && lake env lean PiPlusE/VerifyAxioms.lean` 一键核验。

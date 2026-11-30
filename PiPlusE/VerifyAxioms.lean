@@ -1,5 +1,5 @@
 /-
-Axiom audit script for all major theorems across all 5 modules of `PiPlusE`.
+Audit script for all major theorems across all 8 modules of `PiPlusE`.
 Run with: `lake env lean PiPlusE/VerifyAxioms.lean`
 Every theorem must depend solely on Lean's core constructive axioms (`propext`, `Quot.sound`)
 with no extra or compiler-trusted axioms.
@@ -67,3 +67,40 @@ import PiPlusE
 #print axioms PiPlusE.ConfluentMatrixInverse.W_mul_Winv_rat
 #print axioms PiPlusE.ConfluentMatrixInverse.elimPoly_error_identity
 #print axioms PiPlusE.ConfluentMatrixInverse.elimPoly_nonzero_and_deg
+
+-- Module 6: UniversalHermiteDivisibility (Theorem 6.5)
+#print axioms PiPlusE.UniversalHermiteDivisibility.IsPrime.dvd_mul
+#print axioms PiPlusE.UniversalHermiteDivisibility.vp_pow_dvd
+#print axioms PiPlusE.UniversalHermiteDivisibility.vp_mul
+#print axioms PiPlusE.UniversalHermiteDivisibility.vp_fact_rec
+#print axioms PiPlusE.UniversalHermiteDivisibility.vp_fact_mul_le
+#print axioms PiPlusE.UniversalHermiteDivisibility.vp_fact_le
+#print axioms PiPlusE.UniversalHermiteDivisibility.vp_p_pow_mul_fact_div
+#print axioms PiPlusE.UniversalHermiteDivisibility.universal_hermite_padic_div
+#print axioms PiPlusE.UniversalHermiteDivisibility.det5_hermite_1
+#print axioms PiPlusE.UniversalHermiteDivisibility.det5_hermite_2
+
+-- Module 7: BesselPalindromicFormula (Theorem 15 + Fixed Theorem 16 Part A)
+#print axioms PiPlusE.BesselPalindromicFormula.palProd_mul_fact
+#print axioms PiPlusE.BesselPalindromicFormula.palProd_eq_fact_div
+#print axioms PiPlusE.BesselPalindromicFormula.fact_dvd_palProd
+#print axioms PiPlusE.BesselPalindromicFormula.besselP_palindromic_formula
+#print axioms PiPlusE.BesselPalindromicFormula.besselQ_palindromic_formula
+#print axioms PiPlusE.BesselPalindromicFormula.besselQ_congr_seven_mod_sub_two
+#print axioms PiPlusE.BesselPalindromicFormula.besselQ_congr_seven_mod_add_three
+#print axioms PiPlusE.BesselPalindromicFormula.besselQ_congr_seven_mod_lcm
+#print axioms PiPlusE.BesselPalindromicFormula.bivarR_frobenius_identity
+
+-- Module 8: AperyCasoratian (Theorem 18B)
+#print axioms PiPlusE.AperyCasoratian.apery_casoratian
+#print axioms PiPlusE.AperyCasoratian.apery_casoratian_five
+#print axioms PiPlusE.AperyCasoratian.aperyB_rat_satisfies
+#print axioms PiPlusE.AperyCasoratian.aperyA_rat_satisfies
+#print axioms PiPlusE.AperyCasoratian.aperyB_rat_2
+#print axioms PiPlusE.AperyCasoratian.aperyB_rat_3
+#print axioms PiPlusE.AperyCasoratian.aperyA_rat_2
+#print axioms PiPlusE.AperyCasoratian.apery_casoratian_rat
+#print axioms PiPlusE.AperyCasoratian.aperyBA_casoratian_rat
+#print axioms PiPlusE.AperyCasoratian.aperyBA_nonsingular
+#print axioms PiPlusE.AperyCasoratian.aperyBA_cleared_casoratian
+#print axioms PiPlusE.AperyCasoratian.aperyBA_p_sq_cancel
